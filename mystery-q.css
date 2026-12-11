@@ -83,3 +83,13 @@ dialog nav button[aria-current=true]{background:#eddde7;font-weight:750}
 .q-copy .q-verses-inline .q-verse-heading{font-size:.87rem;font-weight:740;color:#694357;margin:.52rem .85rem .36rem;line-height:1.35}
 .q-verses-inline ul{padding-bottom:.58rem}
 .q-verses-inline li+li{margin-top:.4rem;padding-top:.4rem}
+
+.q-verses-inline{background:transparent;border:0;border-top:1px solid #d6c8d3;border-radius:0}
+.q-copy .q-verses-inline .q-verse-heading{margin-inline:0}
+.q-verses-inline ul{padding-inline:0}
+@media(max-width:650px){
+ .q-slide:has(.q-verses-inline){gap:.48rem}
+ .q-slide:has(.q-verses-inline) .q-art{height:min(25svh,11rem)}
+ .q-slide:has(.q-verses-inline) .q-copy>p{margin-top:.5rem}
+ .q-slide.q-fallen .q-art{height:min(27svh,11.5rem)}
+}
