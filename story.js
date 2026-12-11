@@ -1,7 +1,7 @@
 (()=>{
  'use strict';
  const scenes=[...document.querySelectorAll('[data-scene]')],deck=document.querySelector('[data-deck]'),controls=document.querySelector('[data-controls]');
- const prev=controls.querySelector('[data-step="-1"]'),next=controls.querySelector('[data-step="1"]'),status=controls.querySelector('[data-progress]');
+ const prev=controls.querySelector('[data-step="-1"]'),next=controls.querySelector('[data-step="1"]'),status=controls.querySelector('[data-reader-count]');
  const tabs=[...document.querySelectorAll('.scenes-nav [data-go]')],dots=document.querySelector('[data-dots]'),menu=document.getElementById('menu');
  const mq=matchMedia('(prefers-reduced-motion: reduce)');let selected=-1,timer,scale=1,installPrompt;
  const cls=['outgoing','to-left','to-right','from-right','from-left'];
@@ -22,13 +22,12 @@
   }
   tabs.forEach((t,i)=>{if(n===i)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current');});
   [...dots.children].forEach((dot,i)=>{if(n===i+1)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
-  prev.disabled=n===0;next.setAttribute('aria-label',n===0?'開始故事':n===scenes.length-1?'從頭看':'下一幕');next.textContent=n===scenes.length-1?'↻':'›';
-  status.textContent=n===0?'封面':n+'／'+(scenes.length-1)+' 幕';document.body.dataset.slide=incoming.id;
+  prev.disabled=n===0;next.disabled=n===scenes.length-1;window.GospelReader?.position(status,n,scenes.length);document.body.dataset.slide=incoming.id;
   if(historyMode==='push')history.pushState(null,'',n?'#'+incoming.id:location.pathname+location.search);
   if(focus){window.scrollTo(0,0);incoming.querySelector('h1,h2')?.focus({preventScroll:true});}
  }
  function go(n){change(n,{historyMode:'push',focus:true});}
- function nextPage(){go(selected===scenes.length-1?0:selected+1);}
+ function nextPage(){if(selected<scenes.length-1)go(selected+1);}
  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(menu.open)menu.close();go(Number(b.dataset.go));}));
  document.querySelectorAll('[data-art]').forEach(b=>b.addEventListener('click',()=>{
   const on=b.closest('[data-scene]').classList.toggle('unfolded');
