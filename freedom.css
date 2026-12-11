@@ -10,9 +10,35 @@
 .freedom-art{width:min(100%,24rem);background:#fffaf075;border-radius:1.15rem;overflow:hidden}.freedom-art svg{display:block;width:100%;height:clamp(8rem,25svh,15rem)}.reader-cover .freedom-art svg{height:clamp(10rem,33svh,18rem)}
 .freedom-copy{max-width:31rem;text-align:left;font-size:clamp(1rem,4.25vw,1.13rem);line-height:1.7}.freedom-copy p{margin:0}.freedom-copy blockquote{margin:.65rem 0 .3rem;border-inline-start:3px solid #7e9f87;border-radius:0 .55rem .55rem 0;background:#fffaf0;padding:.55rem .75rem;font-weight:660}
 .freedom-reference{display:inline-flex;min-height:38px;align-items:center;color:#2d594d;text-underline-offset:.22em;font-size:.9rem;font-weight:680}
-.speaker{width:min(100%,31rem);text-align:left;font-size:.88rem;border-top:1px solid #314b4238;color:#3e564c}.speaker summary{cursor:pointer;min-height:44px;display:list-item;align-content:center}.speaker p{line-height:1.65;margin:0 0 .6rem}
 dialog{width:min(calc(100% - 1.5rem),32rem);max-height:85svh;padding:1rem;border:1px solid #d6ddcf;border-radius:1.1rem;color:#263a33;background:#fffcf4}dialog::backdrop{background:#182d2680}.toc-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.toc-head h2{margin:.2rem 0 .7rem}dialog button{min-height:44px;border:1px solid #d1dace;border-radius:.6rem;background:white;color:#324b40;padding:.5rem .7rem}dialog nav{display:grid;gap:.35rem}dialog nav button{text-align:left}dialog nav button span{display:inline-block;min-width:3.3rem;color:#496e5e;font-weight:750}dialog nav [aria-current=true]{background:#e5ecdf;font-weight:730}
 .reader-fullscreen .freedom,.reader-fullscreen .freedom-top,.reader-fullscreen .freedom-bottom{max-width:none;width:100%}
 .noscript{padding:1rem;text-align:center}
 @media(max-height:650px){.freedom-page{gap:.55rem}.freedom-art svg{height:clamp(7rem,22svh,12rem)}}
 @media print{.freedom-page{min-height:0;break-after:page;padding:1rem}.freedom-page[hidden]{display:grid!important}.speaker{display:none}}
+
+/* The artwork leads; copy and references share a quieter reading measure. */
+.freedom-page:not(.reader-cover) {gap:.64rem}
+.freedom-page:not(.reader-cover) .freedom-heading,
+.freedom-page:not(.reader-cover) .freedom-copy {width:min(100%,33rem);max-width:none}
+.freedom-page:not(.reader-cover) .freedom-heading {text-align:left}
+.freedom-page:not(.reader-cover) h2 {font-size:clamp(1.38rem,5.55vw,2.2rem);font-weight:780;line-height:1.24}
+.freedom-page:not(.reader-cover) .freedom-chapter {font-size:.78rem;font-weight:600;letter-spacing:.03em;margin:0 0 .19rem}
+.freedom-page:not(.reader-cover) .freedom-copy {font-size:clamp(1rem,4.1vw,1.15rem);line-height:1.55;color:#384646}
+.freedom-page:not(.reader-cover) .freedom-art {width:min(100%,33rem);background:transparent;border-radius:0}
+.freedom-page:not(.reader-cover) .freedom-art svg {height:clamp(9rem,36svh,19rem)}
+.freedom-copy blockquote {
+  margin:.75rem 0 .15rem;padding:.5rem 0 0;border:0;border-top:1px solid #617b6860;
+  border-radius:0;background:transparent;font-weight:480;color:#344541;
+}
+.freedom-reference {display:flex;justify-content:flex-end;min-height:32px;font-size:.88rem;font-weight:550}
+@media (max-width:650px) and (orientation:portrait) {
+  .freedom-page:not(.reader-cover) {
+    align-content:safe center;
+    padding:calc(4.2rem + env(safe-area-inset-top)) clamp(1.1rem,4vw,2rem) calc(4.45rem + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width:650px) and (max-height:625px) and (orientation:portrait) {
+  .freedom-page:not(.reader-cover) {gap:.49rem;align-content:start}
+  .freedom-page:not(.reader-cover) .freedom-art svg {height:clamp(7.55rem,26svh,10.5rem)}
+}
+@media print{.freedom-page:not(.reader-cover) .freedom-art svg{height:10rem}}
