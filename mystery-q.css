@@ -170,3 +170,10 @@ dialog nav button[aria-current=true]{background:#eddde7;font-weight:750}
     color:#554054;background:transparent;border-color:#ad81927a;font-weight:580;
   }
 }
+
+/* On short phones, keep the illustration large without covering controls. */
+@media (max-width:650px) and (max-height:625px) and (orientation:portrait) {
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) .q-art {
+    height:clamp(7.55rem,26svh,10.5rem);
+  }
+}
