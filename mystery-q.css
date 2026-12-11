@@ -57,3 +57,24 @@ dialog nav button[aria-current=true]{background:#eddde7;font-weight:750}
 @media(prefers-reduced-motion:reduce){.q-journey.q-animate .q-phase{animation:none}}
 
 .q-deck{overflow-x:clip}
+
+/* Entrance is shown as one path, not as a literal anatomical model. */
+.q-fallen .q-art{height:min(38svh,17rem)}
+.q-sin-body{fill:#dfbac4}.q-sin-soul{fill:#d4a7b8}.q-sin-spirit{fill:#c791a8}
+.q-sin-traveler{transform:translateX(146px)}
+.q-sin-track{opacity:.66}
+.q-fallen.q-animate .q-sin-traveler{animation:qSinEnter 1.55s .2s ease-in-out both}
+.q-fallen.q-animate .q-sin-body{animation:qSinBody .34s .68s both}
+.q-fallen.q-animate .q-sin-soul{animation:qSinSoul .34s 1.02s both}
+.q-fallen.q-animate .q-sin-spirit{animation:qSinSpirit .34s 1.35s both}
+@keyframes qSinEnter{from{transform:translateX(0)}to{transform:translateX(146px)}}
+@keyframes qSinBody{from{fill:#e3e4ea}to{fill:#dfbac4}}
+@keyframes qSinSoul{from{fill:#d5d8e4}to{fill:#d4a7b8}}
+@keyframes qSinSpirit{from{fill:#c7c9d7}to{fill:#c791a8}}
+.q-full-verses{margin:.5rem auto 0;text-align:left;width:min(100%,28rem);border:1px solid #dccbd5;border-radius:.72rem;background:#fffdf7aa;color:#3f3348;font-size:.93rem}
+.q-full-verses summary{min-height:44px;padding:.64rem .8rem;cursor:pointer;font-weight:700}
+.q-full-verses ul{margin:0;padding:0 .85rem .7rem;list-style:none}
+.q-full-verses li+li{border-top:1px solid #e5d8e0;margin-top:.5rem;padding-top:.5rem}
+.q-full-verses a{color:#753e55;text-underline-offset:.19em;font-weight:730;display:inline-block}
+.q-full-verses li p{font-size:1rem;line-height:1.63;margin:.24rem 0 0;text-wrap:pretty}
+@media(prefers-reduced-motion:reduce){.q-fallen.q-animate .q-sin-ring,.q-fallen.q-animate .q-sin-traveler{animation:none}}

@@ -10,7 +10,7 @@
   index=i;const slide=slides[i];
   if(write){history.replaceState(null,'','#'+slide.id);window.scrollTo(0,0);}
   slide.style.setProperty('--from',back?'-1.3rem':'1.3rem');slide.classList.add('q-enter');
-  if(slide.id==='journey'&&!motion.matches)slide.classList.add('q-animate');
+  if((slide.id==='journey'||slide.id==='fallen')&&!motion.matches)slide.classList.add('q-animate');
   window.GospelReader?.position(count,i,slides.length);
   tools.querySelector('[data-step="-1"]').disabled=i===0;
   tools.querySelector('[data-step="1"]').disabled=i===slides.length-1;
@@ -46,5 +46,5 @@
   show(index+(dx<0?1:-1));
  },{passive:true});
  stage.addEventListener('touchcancel',()=>{touch=null;});
- if(motion.matches)document.querySelector('.q-replay').hidden=true;
+ function updateMotion(){document.querySelectorAll('.q-replay').forEach(b=>b.hidden=motion.matches);} updateMotion();motion.addEventListener('change',updateMotion);
 })();
