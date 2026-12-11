@@ -110,3 +110,29 @@ dialog nav button[aria-current=true]{background:#eddde7;font-weight:750}
  .q-outward:not([hidden]) .q-growth-body{animation:q-ring-reveal .55s .76s both}
 }
 @keyframes q-ring-reveal{from{opacity:0}to{opacity:1}}
+
+/* Phone reading: reserve the toolbar bands, keep the page order steady. */
+@media (max-width: 650px) and (orientation: portrait) {
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) {
+    justify-content:flex-start;
+    padding-block-start:calc(4rem + env(safe-area-inset-top) + clamp(.45rem, calc((100svh - 34rem) * .10), 1.85rem));
+    padding-block-end:calc(4.45rem + env(safe-area-inset-bottom));
+    gap:clamp(.54rem,1.45svh,.95rem);
+  }
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) .q-art {
+    height:clamp(8rem, calc(25svh - 1.25rem), 13.25rem);
+  }
+  .q-stage .q-slide:has(> .q-replay) .q-art {
+    height:clamp(7.4rem, calc(24svh - 1.45rem), 12.5rem);
+  }
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) .q-copy { text-align:start; }
+  .q-stage .q-copy h2 { letter-spacing:0; }
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) .q-copy > p {
+    margin:.48rem 0 0;max-width:33rem;text-wrap:pretty;
+  }
+  .q-copy .q-verses-inline.q-verse-brief {
+    margin-top:.72rem;padding:.62rem .72rem .53rem;background:#ffffff8f;border-radius:.7rem;
+  }
+  .q-copy .q-verse-brief cite.q-verse-attribution { margin-top:.3rem; }
+  .q-stage .q-replay { align-self:flex-end; }
+}
