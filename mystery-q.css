@@ -78,3 +78,8 @@ dialog nav button[aria-current=true]{background:#eddde7;font-weight:750}
 .q-full-verses a{color:#753e55;text-underline-offset:.19em;font-weight:730;display:inline-block}
 .q-full-verses li p{font-size:1rem;line-height:1.63;margin:.24rem 0 0;text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){.q-fallen.q-animate .q-sin-ring,.q-fallen.q-animate .q-sin-traveler{animation:none}}
+
+.q-verses-inline{margin-top:.65rem}
+.q-copy .q-verses-inline .q-verse-heading{font-size:.87rem;font-weight:740;color:#694357;margin:.52rem .85rem .36rem;line-height:1.35}
+.q-verses-inline ul{padding-bottom:.58rem}
+.q-verses-inline li+li{margin-top:.4rem;padding-top:.4rem}
