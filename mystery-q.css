@@ -103,3 +103,10 @@ dialog nav button[aria-current=true]{background:#eddde7;font-weight:750}
 .q-verses-inline.q-verse-brief{border:0;padding-top:0}
 .q-copy .q-verse-brief blockquote{border:0;margin:0;padding:.08rem 0;text-align:left;font-weight:560;color:#423345}
 .q-copy .q-verse-brief cite.q-verse-attribution{margin:.18rem 0 0;text-align:right;font-size:.88rem;font-weight:600;color:#644357}
+
+/* The same diagram distinguishes entry at the center from expansion outward. */
+@media (prefers-reduced-motion:no-preference){
+ .q-outward:not([hidden]) .q-growth-soul{animation:q-ring-reveal .45s .24s both}
+ .q-outward:not([hidden]) .q-growth-body{animation:q-ring-reveal .55s .76s both}
+}
+@keyframes q-ring-reveal{from{opacity:0}to{opacity:1}}
