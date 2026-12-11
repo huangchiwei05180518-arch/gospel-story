@@ -177,3 +177,11 @@ dialog nav button[aria-current=true]{background:#eddde7;font-weight:750}
     height:clamp(7.55rem,26svh,10.5rem);
   }
 }
+
+/* Taller phones: center the illustration-led composition, not the toolbars. */
+@media (max-width:650px) and (min-height:626px) and (orientation:portrait) {
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) {
+    justify-content:safe center;
+    padding-block-start:calc(4.2rem + env(safe-area-inset-top));
+  }
+}
