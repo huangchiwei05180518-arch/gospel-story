@@ -17,7 +17,7 @@
   dialog.querySelectorAll('[data-to]').forEach(b=>{if(b.dataset.to===slide.id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
   if(focus)slide.querySelector('h1,h2').focus({preventScroll:true});
  }
- const redirects={objects:'pairs',vessel:'purpose',inward:'rings',sin:'fallen',coming:'journey',death:'three',receiving:'rebirth',call:'faith'};
+ const redirects={objects:'pairs',vessel:'purpose',inward:'rings',sin:'fallen',coming:'journey',three:'journey',death:'journey',receiving:'rebirth',call:'faith'};
  function openHash(){let id=location.hash.slice(1);if(Object.hasOwn(redirects,id)){id=redirects[id];history.replaceState(null,'','#'+id);}const i=slides.findIndex(s=>s.id===id);show(i<0?0:i,false);}
  openHash();
  window.addEventListener('hashchange',openHash);
