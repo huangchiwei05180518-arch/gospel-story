@@ -136,3 +136,37 @@ dialog nav button[aria-current=true]{background:#eddde7;font-weight:750}
   .q-copy .q-verse-brief cite.q-verse-attribution { margin-top:.3rem; }
   .q-stage .q-replay { align-self:flex-end; }
 }
+
+/* Illustration is the focal point; explanation and verse remain inline. */
+.q-copy .q-verses-inline.q-verse-brief {
+  background:transparent;border:0;border-top:1px solid #81718150;border-radius:0;
+  padding:.53rem 0 0;margin-top:.8rem;
+}
+.q-copy .q-verse-brief blockquote {
+  font-weight:470;line-height:1.48;color:#4b4250;padding:0;
+}
+.q-copy .q-verse-brief cite.q-verse-attribution {
+  font-weight:550;color:#5c4d5c;
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) {
+    padding-block-start:calc(3.95rem + env(safe-area-inset-top) + clamp(.25rem,calc((100svh - 40rem) * .067),1.1rem));
+    gap:clamp(.52rem,1.3svh,.84rem);
+  }
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) .q-art {
+    width:min(100% + .6rem, 29rem);
+    height:clamp(8.8rem, calc(40svh - 2rem), 16rem);
+  }
+  .q-stage .q-slide:has(> .q-replay) .q-art {
+    height:clamp(8rem, calc(34svh - 1.8rem), 14.5rem);
+  }
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) h2 {
+    font-size:clamp(1.36rem,5.65vw,1.85rem);font-weight:780;line-height:1.24;
+  }
+  .q-stage .q-slide:not(.q-cover):not(.q-prayer) .q-copy > p {
+    font-size:clamp(1rem,4.2vw,1.23rem);color:#414055;
+  }
+  .q-stage .q-slide:has(> .q-replay) .q-replay {
+    color:#554054;background:transparent;border-color:#ad81927a;font-weight:580;
+  }
+}
