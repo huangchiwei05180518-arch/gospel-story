@@ -33,7 +33,12 @@ function printFit(){
  if(!block||!number)return;
  block.style.removeProperty('--book-fit');
  block.style.removeProperty('--diagram-max');
+ block.style.removeProperty('--book-density');
  const allowed=number.getBoundingClientRect().top-block.getBoundingClientRect().top-8;
+ for(const density of [.35,.65,1]){
+  if(block.offsetHeight<=allowed)break;
+  block.style.setProperty('--book-density',String(density));
+ }
  const natural=block.offsetHeight;
  const diagram=block.querySelector('.diagram svg');
  if(diagram&&natural>allowed){

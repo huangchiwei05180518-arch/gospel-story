@@ -158,3 +158,97 @@
  body.facsimile[data-fixed-reader="book"] :is(.sheet-4,.sheet-7,.sheet-10,.sheet-11,.sheet-12,.sheet-13) .diagram svg text{fill:#1b1b1b;stroke:none}
  body.facsimile[data-fixed-reader="book"] .diagram svg line[marker-end]{stroke-width:1.8}
 }
+
+/* Letter sizes and spacing follow the booklet's hierarchy, not one uniform scale. */
+@media screen {
+ body.facsimile[data-fixed-reader="book"] .sheet:not(.front) .print-body{
+  font-size:clamp(16px,4.65vw,21px);
+  line-height:calc(1.68 - .15 * var(--book-density,0));
+  --reading-gap:calc(1 - .55 * var(--book-density,0));
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body p + p{
+  margin-top:calc(.33em * var(--reading-gap));
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body h1:not(.sr){
+  font-size:1.61em;line-height:1.2;font-weight:640;
+  margin:0 0 calc(.77em * var(--reading-gap));
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body h2{
+  font-size:1.36em;line-height:1.25;font-weight:615;
+  margin:calc(.92em * var(--reading-gap)) 0 calc(.54em * var(--reading-gap));
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body h2:first-of-type{margin-top:0}
+ body.facsimile[data-fixed-reader="book"] .print-body .print-subheading{
+  font-size:1.14em;line-height:1.36;
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body h2 small{
+  font-size:.68em;font-weight:415;
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body .outlined{
+  font-size:1.25em;font-weight:640;
+  -webkit-text-stroke:.48px #282828;
+  margin-bottom:calc(1.18em * var(--reading-gap))!important;
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body .ruled{
+  font-size:1.27em;
+  margin-block:calc(.98em * var(--reading-gap));
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body blockquote{
+  margin:calc(.46em * var(--reading-gap)) 0 calc(.66em * var(--reading-gap));
+  font-size:1.035em;line-height:calc(1.58 - .12 * var(--book-density,0));
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body blockquote p{font-weight:570}
+ body.facsimile[data-fixed-reader="book"] .print-body cite{
+  font-size:.80em;font-weight:410;line-height:1.42;
+  margin-top:calc(.18em * var(--reading-gap))
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body .diagram{
+  margin-block:calc(.86rem * var(--reading-gap));
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body .stagger{
+  line-height:calc(1.74 - .16 * var(--book-density,0));
+ }
+ body.facsimile[data-fixed-reader="book"] .sheet-1 .print-head h1:not(.sr){
+  font-size:2.28em;margin-bottom:calc(.88em * var(--reading-gap));font-weight:660;
+ }
+ body.facsimile[data-fixed-reader="book"] .sheet-1 .opening-quote + h2{
+  margin-top:calc(1.65em * var(--reading-gap));
+ }
+ body.facsimile[data-fixed-reader="book"] .sheet-1 .opening-quote{font-size:1.11em}
+ body.facsimile[data-fixed-reader="book"] .sheet-16 .print-body blockquote p{font-weight:inherit}
+}
+
+@media screen {
+ body.facsimile[data-fixed-reader="book"] .pager.reader-bottom{
+  grid-template-columns:44px 44px;gap:1.1rem;
+ }
+ body.facsimile[data-fixed-reader="book"] .pager .reader-count{
+  position:absolute;width:1px;height:1px;min-width:0;min-height:0;margin:-1px;
+  padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+}
+
+@media screen {
+ body.facsimile[data-fixed-reader="book"] {
+  --reader-top-band:calc(3.15rem + env(safe-area-inset-top));
+  --reader-bottom-band:calc(3.05rem + env(safe-area-inset-bottom));
+ }
+ body.facsimile[data-fixed-reader="book"] .bar.reader-top{
+  padding-block:calc(.15rem + env(safe-area-inset-top)) .15rem;
+ }
+ body.facsimile[data-fixed-reader="book"] .pager.reader-bottom{
+  padding-block:.15rem calc(.15rem + env(safe-area-inset-bottom));
+ }
+ body.facsimile[data-fixed-reader="book"] .sheet:not(.front,.sheet-1) .print-body{
+  top:clamp(.35rem,1.55dvh,.9rem)
+ }
+ body.facsimile[data-fixed-reader="book"] .sheet-10 .print-body{
+  --page-gutter:max(clamp(1rem,6vw,2.8rem),env(safe-area-inset-left),env(safe-area-inset-right));
+ }
+ body.facsimile[data-fixed-reader="book"] .sheet .number{bottom:.25rem}
+}
+@media screen {
+ body.facsimile[data-fixed-reader="book"] .print-body h2 small{
+  display:inline-block;white-space:nowrap;margin-left:.45em;
+ }
+}
