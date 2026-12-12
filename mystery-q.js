@@ -2,7 +2,7 @@
  const stage=document.querySelector('.q-stage'), tools=document.querySelector('.q-tools'), dialog=document.querySelector('dialog');
  const slides=[...document.querySelectorAll('[data-slide]')], count=document.querySelector('output');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let index=0, first=true, touch=null, wasSwipe=false, menuTrigger=null;
+ let index=0, first=true, menuTrigger=null;
  function show(i,write=true,focus=false){
   if(i<0||i>=slides.length||(!first&&i===index))return;
   const back=i<index;first=false;
@@ -22,7 +22,6 @@
  openHash();
  window.addEventListener('hashchange',openHash);
  stage.addEventListener('click',e=>{
-  if(wasSwipe){wasSwipe=false;return;}
   const target=e.target.closest('button,a');
   if(!target)return;
   if(target.matches('[data-step]')){show(index+Number(target.dataset.step),true,true);return;}
@@ -34,17 +33,6 @@
   dialog.close();show(slides.findIndex(s=>s.id===target.dataset.to),true,true);
  });
  dialog.addEventListener('close',()=>{if(dialog.contains(document.activeElement))menuTrigger?.focus();});
- document.addEventListener('keydown',e=>{
-  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1),true,true);}
- });
- stage.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null;},{passive:true});
- stage.addEventListener('touchend',e=>{
-  if(!touch)return;const end=e.changedTouches[0],dx=end.clientX-touch.clientX,dy=end.clientY-touch.clientY;touch=null;
-  if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.35)return;
-  wasSwipe=true;setTimeout(()=>{wasSwipe=false;},300);
-  show(index+(dx<0?1:-1));
- },{passive:true});
- stage.addEventListener('touchcancel',()=>{touch=null;});
+ window.GospelReader.bindNavigation(stage,(step,focus)=>show(index+step,true,focus));
  function updateMotion(){document.querySelectorAll('.q-replay').forEach(b=>b.hidden=motion.matches);} updateMotion();motion.addEventListener('change',updateMotion);
 })();

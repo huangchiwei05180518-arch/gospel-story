@@ -1,8 +1,34 @@
 (() => {
   'use strict';
-  window.GospelReader=Object.freeze({position(output, index, total){
+  window.GospelReader=Object.freeze({bindNavigation,position(output, index, total){
     if(output)output.value=(index+1)+' / '+total;
   }});
+  // The same arrow-key and left/right swipe rules apply to every reader.
+  function bindNavigation(surface, step){
+    let start=null;
+    const interactive='button,a,input,select,textarea,summary,[contenteditable]';
+    const dialogOpen=()=>Boolean(document.querySelector('dialog[open]'));
+    surface.addEventListener('touchstart',e=>{
+      start=e.touches.length===1&&!e.target.closest?.(interactive)&&!dialogOpen()
+        ? {x:e.touches[0].clientX,y:e.touches[0].clientY,id:e.touches[0].identifier}:null;
+    },{passive:true});
+    surface.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+    surface.addEventListener('touchend',e=>{
+      const origin=start;start=null;
+      if(!origin||e.touches.length||e.changedTouches.length!==1||dialogOpen())return;
+      const end=e.changedTouches[0];
+      if(end.identifier!==origin.id)return;
+      const dx=end.clientX-origin.x,dy=end.clientY-origin.y;
+      if(Math.abs(dx)>65&&Math.abs(dx)>1.5*Math.abs(dy))step(dx<0?1:-1,false);
+    },{passive:true});
+    document.addEventListener('keydown',e=>{
+      if(e.defaultPrevented||dialogOpen()||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
+         e.target.closest?.('input,select,textarea,[contenteditable]'))return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();step(e.key==='ArrowRight'?1:-1,true);
+      }
+    });
+  }
   const setup=()=>{
     const button=document.querySelector('[data-reader-full]');
     if(!button)return;
@@ -14,6 +40,7 @@
       button.setAttribute('aria-pressed',String(on));
       button.setAttribute('aria-label',on?'退出全螢幕':'全螢幕');
       button.title=button.getAttribute('aria-label');
+      button.textContent=on?'⤫':'⛶';
     }
     button.addEventListener('click',async()=>{
       if(pending)return;

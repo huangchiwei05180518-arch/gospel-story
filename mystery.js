@@ -59,11 +59,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 prev.addEventListener('click',()=>go(n-1));next.addEventListener('click',()=>go(n+1));select.addEventListener('change',()=>go(byId.get(select.value)));
 window.addEventListener('hashchange',()=>read(true));window.addEventListener('popstate',()=>read(true));
 document.querySelector('[data-toc]').addEventListener('click',()=>dialog.showModal());dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
-const full=document.querySelector('[data-full]'),root=document.documentElement;
-function fullUI(on){root.classList.toggle('reading-full',on);full.textContent=on?'退出全螢幕':'⛶';full.setAttribute('aria-label',on?'退出全螢幕':'全螢幕');full.setAttribute('aria-pressed',String(on))}
-let native=false;full.addEventListener('click',async()=>{if(root.classList.contains('reading-full')){if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});native=false;fullUI(false);return}if(document.fullscreenEnabled&&root.requestFullscreen){try{await root.requestFullscreen();native=!!document.fullscreenElement}catch{}}fullUI(true)});
-document.addEventListener('fullscreenchange',()=>{if(native&&!document.fullscreenElement){native=false;fullUI(false)}});
-let start;const surface=document.querySelector('main');surface.addEventListener('touchstart',e=>{const t=e.touches[0];start=e.touches.length===1?[t.clientX,t.clientY]:null},{passive:true});surface.addEventListener('touchcancel',()=>{start=null},{passive:true});surface.addEventListener('touchend',e=>{if(!start||e.changedTouches.length!==1)return;const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];start=null;if(Math.abs(dx)>65&&Math.abs(dx)>1.5*Math.abs(dy))go(n+(dx<0?1:-1));},{passive:true});
-document.addEventListener('keydown',e=>{if(dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(n+(e.key==='ArrowRight'?1:-1));}if(e.key==='Escape'&&root.classList.contains('reading-full')&&!document.fullscreenElement)fullUI(false);});
+window.GospelReader.bindNavigation(document.querySelector('main'),step=>go(n+step));
 read(!!location.hash);bar.hidden=false;
 })();
