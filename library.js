@@ -1,9 +1,5 @@
 (() => {
  'use strict';
- // Old links pointing to a particular scene at the former home address.
- if (/^#(?:cover|lodebar|promise|david|table|jesus|grace)$/.test(location.hash)) {
-  location.replace('./invitation.html'+location.hash); return;
- }
  const field=document.querySelector('[data-filter]');
  if(!field)return;
  const groups=[...document.querySelectorAll('[data-group]')];
