@@ -29,12 +29,13 @@ function printFit(){
   }
   return;
  }
- const block=page?.querySelector('.print-body'),number=page?.querySelector('.number');
- if(!block||!number)return;
+ const block=page?.querySelector('.print-body');
+ if(!block)return;
  block.style.removeProperty('--book-fit');
  block.style.removeProperty('--diagram-max');
  block.style.removeProperty('--book-density');
- const allowed=number.getBoundingClientRect().top-block.getBoundingClientRect().top-8;
+ const edge=page.getBoundingClientRect().bottom;
+ const allowed=edge-block.getBoundingClientRect().top-8;
  for(const density of [.35,.65,1]){
   if(block.offsetHeight<=allowed)break;
   block.style.setProperty('--book-density',String(density));

@@ -218,26 +218,14 @@
  body.facsimile[data-fixed-reader="book"] .sheet-16 .print-body blockquote p{font-weight:inherit}
 }
 
-@media screen {
- body.facsimile[data-fixed-reader="book"] .pager.reader-bottom{
-  grid-template-columns:44px 44px;gap:1.1rem;
- }
- body.facsimile[data-fixed-reader="book"] .pager .reader-count{
-  position:absolute;width:1px;height:1px;min-width:0;min-height:0;margin:-1px;
-  padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
- }
-}
 
 @media screen {
  body.facsimile[data-fixed-reader="book"] {
   --reader-top-band:calc(3.15rem + env(safe-area-inset-top));
-  --reader-bottom-band:calc(3.05rem + env(safe-area-inset-bottom));
+  --reader-bottom-band:calc(3.65rem + env(safe-area-inset-bottom));
  }
  body.facsimile[data-fixed-reader="book"] .bar.reader-top{
   padding-block:calc(.15rem + env(safe-area-inset-top)) .15rem;
- }
- body.facsimile[data-fixed-reader="book"] .pager.reader-bottom{
-  padding-block:.15rem calc(.15rem + env(safe-area-inset-bottom));
  }
  body.facsimile[data-fixed-reader="book"] .sheet:not(.front,.sheet-1) .print-body{
   top:clamp(.35rem,1.55dvh,.9rem)
@@ -245,7 +233,7 @@
  body.facsimile[data-fixed-reader="book"] .sheet-10 .print-body{
   --page-gutter:max(clamp(1rem,6vw,2.8rem),env(safe-area-inset-left),env(safe-area-inset-right));
  }
- body.facsimile[data-fixed-reader="book"] .sheet .number{bottom:.25rem}
+ body.facsimile[data-fixed-reader="book"] .sheet .number{display:none}
 }
 @media screen {
  body.facsimile[data-fixed-reader="book"] .print-body h2 small{
