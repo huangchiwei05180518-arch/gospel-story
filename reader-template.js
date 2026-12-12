@@ -88,7 +88,8 @@
       const bounds=page.getBoundingClientRect();
       const safeTop=Math.max(document.querySelector('.reader-top').getBoundingClientRect().bottom-bounds.top,0);
       const safeBottom=Math.max(bounds.bottom-document.querySelector('.reader-bottom').getBoundingClientRect().top,0);
-      const available=2*Math.min(center-safeTop,page.clientHeight-safeBottom-center)-8;
+      const topFlow=getComputedStyle(frame).getPropertyValue('--story-top-flow').trim()==='1';
+      const available=topFlow?page.clientHeight-safeBottom-Math.max(center,safeTop)-8:2*Math.min(center-safeTop,page.clientHeight-safeBottom-center)-8;
       if(!Number.isFinite(available)||available<=0)return;
       const art=frame.querySelector(':scope > :is(.q-art,.freedom-art)');
       if(art&&frame.offsetHeight>available&&!matchMedia('(max-height:540px) and (orientation:landscape)').matches){

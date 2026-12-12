@@ -94,3 +94,44 @@
   display:block;font-size:.81rem;font-weight:550;line-height:1.35;text-align:right;min-height:0;
  }
 }
+
+@media screen{
+ body:is([data-fixed-reader="q"],[data-fixed-reader="story"]) [data-slide] [data-reader-canvas] > .story-heading{
+  width:100%;color:#241e27;text-align:center;
+ }
+ body:is([data-fixed-reader="q"],[data-fixed-reader="story"]) [data-slide] [data-reader-canvas] > .story-heading h2{
+  font:850 clamp(1.45rem,6.3vw,2.5rem)/1.16 system-ui,"Noto Sans TC",sans-serif;
+  color:#241e27;letter-spacing:0;margin:0;text-wrap:balance;
+ }
+ body:is([data-fixed-reader="q"],[data-fixed-reader="story"]) [data-slide] [data-reader-canvas] :is(.q-verses-inline,.freedom-verse) blockquote{
+  font-size:calc(1.11 * var(--story-reading-size));
+ }
+ @media (min-height:541px),(orientation:portrait){
+  body:is([data-fixed-reader="q"],[data-fixed-reader="story"]) [data-slide]:not(.story-image-verse) [data-reader-canvas]:has(>.story-heading){
+   --story-top-flow:1;
+   top:calc(var(--reader-top-band) + clamp(.6rem,2.8dvh,1.55rem));
+   transform:translateX(-50%) scale(var(--reader-fit-scale,1));transform-origin:top center;
+   gap:clamp(.48rem,2dvh,1.12rem);
+  }
+ }
+ @media (max-height:540px) and (orientation:landscape){
+  body:is([data-fixed-reader="q"],[data-fixed-reader="story"]) [data-slide] [data-reader-canvas]>.story-heading{
+   grid-column:1/-1;grid-row:1;
+  }
+  body:is([data-fixed-reader="q"],[data-fixed-reader="story"]) [data-slide] [data-reader-canvas]:has(>.story-heading)>:is(.q-art,.freedom-art){
+   grid-row:2 / span 2;
+  }
+  body:is([data-fixed-reader="q"],[data-fixed-reader="story"]) [data-slide] [data-reader-canvas]:has(>.story-heading)>.story-heading{
+   grid-column:1/-1;grid-row:1;
+  }
+ }
+}
+
+@media screen{
+ body:is([data-fixed-reader="q"],[data-fixed-reader="story"]) .story-image-verse [data-reader-canvas]>.story-heading{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ body:is([data-fixed-reader="q"],[data-fixed-reader="story"]) .story-image-verse [data-reader-canvas] :is(.q-verses-inline,.freedom-verse) blockquote{
+  text-align:center;
+ }
+}
