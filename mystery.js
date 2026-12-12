@@ -3,15 +3,48 @@
 const pages=[...document.querySelectorAll('[data-folio]')],byId=new Map(pages.map((p,i)=>[p.id,i]));
 const bar=document.querySelector('[data-pager]'),prev=bar.querySelector('[data-prev]'),next=bar.querySelector('[data-next]'),select=document.querySelector('#folio-select'),dialog=document.querySelector('#toc-dialog');
 let n=-1;
+const original=pages[0].querySelector('svg'), screen=original.cloneNode(true);
+screen.classList.add('screen-cover');
+screen.removeAttribute('viewBox');
+original.classList.add('print-cover');
+original.setAttribute('aria-hidden','true');
+original.insertAdjacentElement('afterend',screen);
+const screenRows=[...screen.querySelectorAll('text')].map(row=>({row,x:Number(row.getAttribute('x')),y:Number(row.getAttribute('y')),size:Number(row.getAttribute('font-size'))}));
+const printing=matchMedia('print');
 function printFit(){
- const page=pages[n],block=page?.querySelector('.print-body'),number=page?.querySelector('.number');
+ if(printing.matches)return;
+ const page=pages[n];
+ if(n===0){
+  const w=screen.clientWidth,h=screen.clientHeight;
+  if(!w||!h)return;
+  const artWidth=Math.min(w,h*.88);
+  const scale=Math.min(artWidth/945,h/1420);
+  screen.style.setProperty('--cover-stroke',String(3.4*scale));
+  for(const {row,x,y,size} of screenRows){
+   const title=row.classList.contains('pink');
+   row.setAttribute('x',title?w/2:(w-artWidth)/2+x*artWidth/945);
+   if(title)row.setAttribute('text-anchor','middle');
+   row.setAttribute('y',y*h/1920);
+   row.setAttribute('font-size',size*scale);
+  }
+  return;
+ }
+ const block=page?.querySelector('.print-body'),number=page?.querySelector('.number');
  if(!block||!number)return;
- block.style.transform='scaleX(.80)';
- const allowed=number.getBoundingClientRect().top-block.getBoundingClientRect().top-9;
- const natural=block.getBoundingClientRect().height;
- if(natural>allowed)block.style.transform='scale(.80,'+Math.max(.62,allowed/natural)+')';
+ block.style.removeProperty('--book-fit');
+ block.style.removeProperty('--diagram-max');
+ const allowed=number.getBoundingClientRect().top-block.getBoundingClientRect().top-8;
+ const natural=block.offsetHeight;
+ const diagram=block.querySelector('.diagram svg');
+ if(diagram&&natural>allowed){
+  const initial=diagram.getBoundingClientRect().height;
+  block.style.setProperty('--diagram-max',Math.max(Math.min(initial,58),initial-(natural-allowed)-3)+'px');
+ }
+ block.style.setProperty('--book-fit',String(Math.min(1,Math.max(1,allowed)/Math.max(1,block.offsetHeight))));
 }
 window.addEventListener('resize',printFit,{passive:true});
+window.visualViewport?.addEventListener('resize',printFit,{passive:true});
+printing.addEventListener('change',printFit);
 document.fonts?.ready.then(printFit);
 
 function read(focus=false){const to=byId.get(location.hash.slice(1))??0;if(to===n)return;n=to;for(const [i,page] of pages.entries()){page.hidden=i!==n;page.toggleAttribute('data-active',i===n)}select.value=pages[n].id;window.GospelReader?.position(bar.querySelector('[data-reader-count]'),n,pages.length);prev.disabled=n===0;next.disabled=n===pages.length-1;document.title=(n?pages[n].querySelector('h1').textContent+'｜':'')+'人生的奧祕｜福音傳講';printFit();if(focus){window.scrollTo(0,0);pages[n].querySelector('h1').focus({preventScroll:true})}}

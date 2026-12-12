@@ -46,3 +46,54 @@
 .facsimile .print-body{right:auto}
 .facsimile .sheet h1[tabindex="-1"]:focus{outline:none}
 .facsimile .opening-quote cite{display:inline-block;margin-left:1.3cqw}
+
+/* Screen-only booklet layout: trim the paper margins, not the content. */
+@media screen {
+ body.facsimile[data-fixed-reader="book"]{background:#fff}
+ body.facsimile[data-fixed-reader="book"] #mystery-reading{
+  width:100%;padding:0;
+ }
+ body.facsimile[data-fixed-reader="book"] #mystery-reading>.sheet{
+  width:100%;height:100%;aspect-ratio:auto;
+ }
+ body.facsimile[data-fixed-reader="book"] #mystery-reading>.front{
+  padding:0;display:block;background:#fff;min-height:0;overflow:hidden;
+ }
+ body.facsimile[data-fixed-reader="book"] .reader-cover-title{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+ }
+ body.facsimile[data-fixed-reader="book"] #mystery-reading .reader-original-art{
+  width:100%;height:100%;border:0;border-radius:0;box-shadow:none;margin:0;
+ }
+ body.facsimile[data-fixed-reader="book"] .reader-original-art svg{
+  width:100%;height:100%;
+ }
+ body.facsimile[data-fixed-reader="book"] .screen-cover text{stroke-width:var(--cover-stroke,1.4)}
+ body.facsimile[data-fixed-reader="book"] .reader-original-art:has(.screen-cover) svg:not(.screen-cover){display:none}
+ body.facsimile[data-fixed-reader="book"] .sheet:not(.front) .print-body{
+  --page-gutter:max(1rem,env(safe-area-inset-left),env(safe-area-inset-right));
+  width:min(calc(100% - 2 * var(--page-gutter)),31rem);container-type:inline-size;
+  display:flow-root;
+  left:50%;right:auto;top:clamp(.55rem,1.9dvh,1.15rem);
+  font-size:clamp(16px,4.75vw,21px);line-height:1.54;
+  transform-origin:top center;transform:translateX(-50%) scale(var(--book-fit,1));
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body h1:not(.sr){font-size:clamp(1.45rem,6vw,2rem);margin:0 0 .85rem}
+ body.facsimile[data-fixed-reader="book"] .print-body h2{font-size:clamp(1.08rem,5vw,1.42rem);margin:.65rem 0 .28rem}
+ body.facsimile[data-fixed-reader="book"] .print-body h2:first-of-type{margin-top:.25rem}
+ body.facsimile[data-fixed-reader="book"] .print-body h2 small{font-size:.72em;white-space:normal;margin-left:.6em}
+ body.facsimile[data-fixed-reader="book"] .print-body .outlined{font-size:1.18em;margin:0 0 .65rem!important;-webkit-text-stroke:.45px #282828}
+ body.facsimile[data-fixed-reader="book"] .print-body .ruled{gap:.5em;-webkit-text-stroke:.48px #151515}
+ body.facsimile[data-fixed-reader="book"] .print-body .ruled::before,
+ body.facsimile[data-fixed-reader="book"] .print-body .ruled::after{border-width:3px}
+ body.facsimile[data-fixed-reader="book"] .print-body blockquote{font-size:inherit;line-height:1.5}
+ body.facsimile[data-fixed-reader="book"] .print-body cite{font-size:.8em}
+ body.facsimile[data-fixed-reader="book"] .print-body .stagger{line-height:1.58}
+ body.facsimile[data-fixed-reader="book"] .print-body .diagram{margin:.55rem auto;width:min(62%,var(--diagram-max,16rem))}
+ body.facsimile[data-fixed-reader="book"] .print-body .diagram svg{max-height:var(--diagram-max,16rem)}
+ body.facsimile[data-fixed-reader="book"] .print-body .picture-with-notes{gap:.7rem;margin:.35rem 0 0}
+ body.facsimile[data-fixed-reader="book"] .print-body .picture-with-notes .diagram{width:100%;margin:0}
+ body.facsimile[data-fixed-reader="book"] .print-body .footnotes{margin-top:.75rem;padding:.5rem;font-size:.85em}
+ body.facsimile[data-fixed-reader="book"] .sheet .number{bottom:.45rem;font-size:1rem}
+}
+@media print{.screen-cover{display:none!important}}
