@@ -252,3 +252,45 @@
   display:inline-block;white-space:nowrap;margin-left:.45em;
  }
 }
+
+/* One paragraph rhythm; a citation belongs to its quote, not to the next block. */
+@media screen {
+ body.facsimile[data-fixed-reader="book"] .print-body{
+  --space-paragraph:calc(.45em * var(--reading-gap));
+  --space-section:calc(1.05em * var(--reading-gap));
+  --space-after-heading:calc(.55em * var(--reading-gap));
+  --space-after-title:calc(.78em * var(--reading-gap));
+  --space-figure:calc(.82em * var(--reading-gap));
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body > :is(p,h2,blockquote,header,figure,aside,div):not(.sr){
+  margin-block:0;
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body > :not(.sr) ~ :is(p,blockquote){
+  margin-block-start:var(--space-paragraph);
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body > :not(.sr) ~ h2{
+  margin-block-start:var(--space-section);
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body > h2 + :is(p,blockquote){
+  margin-block-start:var(--space-after-heading);
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body > header + :is(p,blockquote,h2){
+  margin-block-start:var(--space-after-title);
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body > :not(.sr) ~ :is(figure,aside,.picture-with-notes),
+ body.facsimile[data-fixed-reader="book"] .print-body > :is(figure,aside,.picture-with-notes) + :is(p,blockquote){
+  margin-block-start:var(--space-figure);
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body > :is(blockquote,.opening-quote){
+  font-size:inherit;
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body > blockquote > cite{
+  margin-block-start:.10em;
+ }
+ body.facsimile[data-fixed-reader="book"] .print-body > .opening-quote cite{
+  margin-block-start:0;
+ }
+ body.facsimile[data-fixed-reader="book"] .sheet-1 .opening-quote + h2{
+  margin-block-start:calc(1.35em * var(--reading-gap));
+ }
+}
