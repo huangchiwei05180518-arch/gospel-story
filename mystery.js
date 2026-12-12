@@ -38,7 +38,7 @@ function printFit(){
  const diagram=block.querySelector('.diagram svg');
  if(diagram&&natural>allowed){
   const initial=diagram.getBoundingClientRect().height;
-  block.style.setProperty('--diagram-max',Math.max(Math.min(initial,58),initial-(natural-allowed)-3)+'px');
+  block.style.setProperty('--diagram-max',Math.max(Math.min(initial,Math.max(48,Math.min(154,allowed*.25))),initial-(natural-allowed)-3)+'px');
  }
  block.style.setProperty('--book-fit',String(Math.min(1,Math.max(1,allowed)/Math.max(1,block.offsetHeight))));
 }
